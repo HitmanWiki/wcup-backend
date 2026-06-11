@@ -1,5 +1,5 @@
 /**
- * MONKE BET — World Cup 2026 Betting Backend API
+ * WC2026 BET — World Cup 2026 Betting Backend API
  * Complete World Cup 2026 fixture list (104 matches)
  * Powered by Solana Blockchain
  */
@@ -55,7 +55,7 @@ function initAdmin() {
     return false;
   }
   try {
-    console.log(`✅ MONKE BET Escrow System Active`);
+    console.log(`✅ WC2026 BET Escrow System Active`);
     console.log(`✅ Token Mint: ${TOKEN_MINT}`);
     console.log(`✅ Escrow Wallet: ${ESCROW_WALLET}`);
     console.log(`✅ Platform Fee: ${PLATFORM_FEE_BPS / 100}%`);
@@ -329,7 +329,7 @@ const WC2026_FIXTURES = [
 ];
 
 async function fetchAndCacheMatches() {
-  console.log("📅 Loading World Cup 2026 fixtures for MONKE BET...");
+  console.log("📅 Loading World Cup 2026 fixtures for WC2026 BET...");
   
   let stored = 0;
   for (const f of WC2026_FIXTURES) {
@@ -356,7 +356,7 @@ async function fetchAndCacheMatches() {
     }
   }
 
-  console.log(`✅ Stored ${stored}/104 World Cup matches in DB for MONKE BET`);
+  console.log(`✅ Stored ${stored}/104 World Cup matches in DB for WC2026 BET`);
   return stored;
 }
 
@@ -469,7 +469,7 @@ async function fetchMatchResults() {
 
 // ─── AI Agent ─────────────────────────────────────────────────────────────────
 const aiAgent = new AIMatchAgent({ geminiApiKey: GEMINI_API_KEY });
-console.log("🐒 MONKE BET AI Agent ready");
+console.log("🐒 WC2026 BET AI Agent ready");
 
 async function getCachedPrediction(key) {
   try {
@@ -607,7 +607,7 @@ async function processPayouts() {
                 "INSERT INTO payouts (bet_id, user_address, match_id, amount, type) VALUES ($1, $2, $3, $4, 'match')",
                 [bet.id, bet.user_address, match.id, payout.toFixed(2)]
               );
-              console.log(`✅ ${bet.user_address.slice(0,8)}... wins ${payout.toFixed(2)} MONKE (Match ${match.id})`);
+              console.log(`✅ ${bet.user_address.slice(0,8)}... wins ${payout.toFixed(2)} WC2026 (Match ${match.id})`);
             } catch(e) {
               console.error(`❌ Invalid address in bet #${bet.id}: ${bet.user_address} - SKIPPING`);
             }
@@ -671,7 +671,7 @@ async function sendPayouts() {
     
     try {
       const balance = await connection.getTokenAccountBalance(adminATA);
-      console.log('💰 Admin balance:', balance.value.uiAmount, 'MONKE');
+      console.log('💰 Admin balance:', balance.value.uiAmount, 'WC2026');
     } catch(e) {
       console.error('❌ Admin ATA not found:', e.message);
       return;
@@ -697,7 +697,7 @@ async function sendPayouts() {
         
         const winnerKey = new PublicKey(payout.user_address);
         
-        // 🔥 SIMPLE: Find ANY MONKE account for this user, pick highest balance
+        // 🔥 SIMPLE: Find ANY WC2026 account for this user, pick highest balance
         let winnerATA = null;
         let needCreateATA = false;
         
@@ -706,7 +706,7 @@ async function sendPayouts() {
           { mint: tokenMint }
         );
         
-        console.log(`Found ${allAccounts.value.length} MONKE accounts for winner`);
+        console.log(`Found ${allAccounts.value.length} WC2026 accounts for winner`);
         
         if (allAccounts.value.length > 0) {
           // Pick the one with highest balance (user's main wallet)
@@ -715,7 +715,7 @@ async function sendPayouts() {
             try {
               const bal = await connection.getTokenAccountBalance(acc.pubkey);
               const uiAmount = bal.value.uiAmount || 0;
-              console.log(`  ${acc.pubkey.toString().slice(0,8)}... = ${uiAmount} MONKE`);
+              console.log(`  ${acc.pubkey.toString().slice(0,8)}... = ${uiAmount} WC2026`);
               if (uiAmount > highestBalance) {
                 highestBalance = uiAmount;
                 winnerATA = acc.pubkey;
@@ -724,7 +724,7 @@ async function sendPayouts() {
               console.log(`  Skipping ${acc.pubkey.toString().slice(0,8)}... - ${e.message}`);
             }
           }
-          console.log(`✅ Selected: ${winnerATA.toString().slice(0,8)}... (${highestBalance} MONKE)`);
+          console.log(`✅ Selected: ${winnerATA.toString().slice(0,8)}... (${highestBalance} WC2026)`);
         }
         
         if (!winnerATA) {
@@ -739,7 +739,7 @@ async function sendPayouts() {
         
         const amountRaw = Math.floor(amount * 1e6);
         
-        console.log(`📤 Sending ${amount.toFixed(2)} MONKE to ${payout.user_address.slice(0,8)}...`);
+        console.log(`📤 Sending ${amount.toFixed(2)} WC2026 to ${payout.user_address.slice(0,8)}...`);
         
         const tx = new Transaction();
         
@@ -808,7 +808,7 @@ async function processAndSendPayouts() {
 
 // Update runAutomation
 async function runAutomation() {
-  console.log('🤖 Running MONKE BET automation...');
+  console.log('🤖 Running WC2026 BET automation...');
   try { await processAndSendPayouts(); } catch (e) { console.error('❌ Error:', e.message); }
   console.log('✅ Automation complete');
 }
@@ -817,7 +817,7 @@ async function runAutomation() {
 // ════════════════════════════════════════════════════════════════════════
 
 app.get("/", (req, res) => res.json({
-  name: "MONKE BET World Cup 2026 API",
+  name: "WC2026 BET World Cup 2026 API",
   description: "Official 104-match schedule with live result fetching on Solana",
   endpoints: {
     matches: "GET /api/matches",
@@ -987,12 +987,12 @@ app.get("/api/stats", async (req, res) => {
       matchBets: parseInt(bets.rows[0].count),
       ultimateBets: parseInt(ultimateBets.rows[0].count),
       uniqueUsers: parseInt(users.rows[0].count),
-      totalVolumeMONKE: totalVolume,
+      totalVolumeWC2026: totalVolume,
       matchVolume: matchVolume.rows[0].total || 0,
       ultimateVolume: ultimateVolume.rows[0].total || 0
     });
   } catch {
-    res.json({ matchCount: 104, totalBets: 0, uniqueUsers: 0, totalVolumeMONKE: 0 });
+    res.json({ matchCount: 104, totalBets: 0, uniqueUsers: 0, totalVolumeWC2026: 0 });
   }
 });
 
@@ -1232,7 +1232,7 @@ function scheduleResultFetching() {
 // ─── Boot ─────────────────────────────────────────────────────────────────────
 async function start() {
   console.log("\n" + "=".repeat(55));
-  console.log("🐒 MONKE BET — World Cup 2026 API on Solana");
+  console.log("🐒 WC2026 BET — World Cup 2026 API on Solana");
   console.log(`🤖 AI: ${GEMINI_API_KEY ? '✅ Google Gemini' : '❌ Missing'}`);
   console.log(`📊 Results: ${FOOTBALL_DATA_KEY ? '✅ football-data.org' : (API_FOOTBALL_KEY ? '✅ api-football' : '⚠️ Manual')}`);
   console.log(`🗄️  DB: ${DATABASE_URL ? '✅ Neon PostgreSQL' : '❌ Missing'}`);
@@ -1262,7 +1262,7 @@ async function start() {
 
   const PORT = process.env.PORT || 3001;
   app.listen(PORT, () => {
-    console.log(`\n🚀 MONKE BET Server running on port ${PORT}`);
+    console.log(`\n🚀 WC2026 BET Server running on port ${PORT}`);
     console.log(`⚽ Matches : GET /api/matches`);
     console.log(`⚡ Blockchain: Solana`);
     console.log(`🤖 Automation : ${adminReady ? '✅ ENABLED' : '⚠️ DISABLED'}`);
